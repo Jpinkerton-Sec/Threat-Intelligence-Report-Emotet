@@ -13,10 +13,10 @@
 ## 2. Malware Overview
 
 - **Type:** MALWARE
-- **First observed:** June 2014, as a banking trojen, often referred to as Geodo or Feodo
+- **First observed:** June 2014, as a banking trojan, often referred to as Geodo or Feodo
 - **Current status:** Active. Emotet was taken down by a coordinated international law enforcement operation in January 2021, however this malware has had a resurgence from then, coming back in Novemeber 2021, it is still an active threat since. As recently as May 2026, new Emotet samples continue to appear in malware analysis platforms, predominantly delivered via malicious Word documents with macros, consistent with it's established delivery methods.
-- **Primary targets:** Financial Sector
-- **Notable campaigns:** There are many notable campaigns that can be traced back to Emotet, just a few to name would be the **Healthcare Sector, USA (2023)**, ["Emotet campaigns delivered payloards to healthcare providers, compromising sensitive systems and prompting alerts from U.S authorities"](https://www.radware.com/cyberpedia/bot-management/emotet-anatomy-examples-and-defense/#EmotetHistory)
+- **Primary targets:** Businesses, Government organisations, and critical infrastructure sectors globally, the original targets were banking and financial institutions at its origins, but it has since evoled to an indiscriminate threat. healthcarem finance and tech are all at risk and rfrequently targeted due to the value of stolen data. Windows based systems are the primary platform.
+- **Notable campaigns:** There are many notable campaigns that can be traced back to Emotet, just one to name would be the **Healthcare Sector, USA (2023)**, ["Emotet campaigns delivered payloards to healthcare providers, compromising sensitive systems and prompting alerts from U.S authorities"](https://www.radware.com/cyberpedia/bot-management/emotet-anatomy-examples-and-defense/#EmotetHistory)
 
 ---
 
@@ -27,11 +27,14 @@
 | Initial Access | Phishing: Spearphishing Attachment | T1566.001 | Malicious Word docs with macros |
 | Execution | User Execution | T1204 | User must open attachment |
 | Persistence | Registry Run Keys / Startup Folder | T1547.001 | |
-| Command & Control | Encrypted Channel | T1573 | |
-| | | | |
-| | | | |
+| Defense Evasion | Obfuscated Files or Information: Binary Padding | T1027.001 | Inflates malicious files and malware |
+| Credential Access | Credentials from Password Stores/Web Browsers | T1555.003 | Browser password grabber modules |
+| Discovery | Account Discovery: Email Account | T1087.003 | Leverages a modules that can scrape E-mail addresses from Outlook |
+| Lateral Movement | Exploitation of Remote Services | T1210 | Exploits SMB vulnerability exploit, like "EternalBlue" |
+| Command & Control | Encrypted Channel | T1573 | Has encrypted data before sending to the C2 server |
+| Impact | Resource Hijacking | T1496 | Emotet-compromised machines are rented to other threat groups as a botnet, consuming system resources and enabling further criminal operations |
 
-*Fill remaining rows using attack.mitre.org/software/S0367*
+_Note: Emotet rarely constitutes the final impact itself. It functions primarily as a dropper and access broker, meaning the ultimate damage is typically delivered by secondary payloads. Ransomware families including Ryuk, Conti, and TrickBot have all been distributed via Emotet-compromised infrastructure, making the downstream business impact significantly greater than Emotet alone would suggest._
 
 ---
 
